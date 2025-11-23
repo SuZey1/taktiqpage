@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaktiQ - Futbol Analiz Platformu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: #e2e8f0;
+        }
+        
+        .logo-icon {
+            width: 2rem;
+            height: 2rem;
+            background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+        }
+        
+        nav a:hover {
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        nav a.active {
+            color: #10b981;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, #10b981 0%, #14b8a6 50%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.125rem;
+            color: #94a3b8;
+            max-width: 700px;
+        }
+        
+        .hero img {
+            width: 100%;
+            height: auto;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .cta-row {
+            margin-top: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 1.5rem;
+            background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            margin-right: 0.75rem;
+            transition: all 0.3s;
+        }
+        
+        .btn.secondary {
+            background: rgba(100, 116, 139, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+        }
+        
+        .card h3 {
+            color: #14b8a6;
+            margin-bottom: 0.5rem;
+            font-size: 1.35rem;
+        }
+        
+        .card p {
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+        }
+        
+        footer {
+            background: rgba(10, 10, 10, 0.95);
+            border-top: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        footer p {
+            color: #94a3b8;
+            margin: 0.5rem 0;
+        }
+        
+        footer a {
+            color: #10b981;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <meta name="description" content="TaktiQ: Yapay zeka destekli futbol analiz platformu. Takım ve oyuncu performanslarını analiz edin, raporlayın ve öngörüler oluşturun.">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">
+                <div class="logo-icon">⚽</div>
+                <span class="logo-text">TaktiQ</span>
+            </a>
+            <ul>
+                <li><a href="/" class="active">Ana Sayfa</a></li>
+                <li><a href="/page1">Hakkımızda</a></li>
+                <li><a href="/page2">Özellikler</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <h1>Yapay Zeka ile Futbol Analizinde Yeni Dönem</h1>
+                <p>
+                    TaktiQ ile takım ve oyuncu performanslarını derinlemesine analiz edin,
+                    gerçek zamanlı istatistikler ve görsel raporlarla kararlarınızı güçlendirin.
+                </p>
+                <div class="cta-row">
+                    <a class="btn" href="/page2">Özellikleri Keşfet</a>
+                    <a class="btn secondary" href="/page1">Hakkımızda</a>
+                </div>
+            </div>
+            <div>
+                <img src="/soccer-488700_640.jpg" alt="TaktiQ - Futbol analiz platformu görseli">
+            </div>
+        </section>
+
+        <section>
+            <div class="cards">
+                <article class="card">
+                    <h3>AI Destekli Analiz</h3>
+                    <p>Takım ve oyuncu performanslarını yapay zeka ile skorlayın ve karşılaştırın.</p>
+                    <a class="btn" href="/page2">Detayları Gör</a>
+                </article>
+                <article class="card">
+                    <h3>Transfer Simülasyonu</h3>
+                    <p>Farklı senaryoları test ederek en iyi kadro yapısını keşfedin.</p>
+                    <a class="btn" href="/page2">Nasıl Çalışır?</a>
+                </article>
+                <article class="card">
+                    <h3>Raporlama ve Görselleştirme</h3>
+                    <p>Grafikler ve tablolarla anlaşılır, etkili raporlar üretin.</p>
+                    <a class="btn" href="/page2">Örnek Raporlar</a>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <img src="/futbol-neden-en-populer-860x484.webp" alt="Futbol istatistikleri ve popülerlik">
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 TaktiQ. Tüm hakları saklıdır.</p>
+        <p>
+            <a href="/page1">Hakkımızda</a> | 
+            <a href="/page2">Özellikler</a> | 
+            <a href="mailto:info@takiq.com">İletişim</a>
+        </p>
+    </footer>
+</body>
+</html>
+
